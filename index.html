@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>ThreadAtlas — AI Chat Outline, Prompt Vault &amp; Clean Export</title>
+  <meta name="description" content="Navigate long ChatGPT, Claude, and Gemini conversations with a live outline, reuse prompt templates with variables, and export clean Markdown or print-ready PDFs. Pay once, own forever.">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="site-brand">
+        <img src="icon.svg" width="28" height="28" alt="" class="site-logo">
+        <span>ThreadAtlas</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#features" data-i18n="navFeatures">Features</a>
+        <a href="#pricing" data-i18n="navPricing">Pricing</a>
+        <a href="#privacy" data-i18n="navPrivacy">Privacy</a>
+        <a href="#faq" data-i18n="navFaq">FAQ</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="lang-switch" id="btnLandingLang" aria-label="Switch language">繁體中文</button>
+        <a href="#pricing" class="btn-primary small" data-i18n="navCta">Get ThreadAtlas</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Asymmetric Editorial Hero + Live Interactive Workbench -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 data-i18n="heroTitle">Stop scrolling through 80-message AI threads.</h1>
+          <p class="hero-lead" data-i18n="heroLead">
+            ThreadAtlas sits quietly beside ChatGPT, Claude, and Gemini. Jump to any past prompt in one click, insert reusable {{variable}} templates, and export spotless Markdown or print-ready PDFs — 100% locally in your browser.
+          </p>
+          <div class="hero-ctas">
+            <a href="#install" class="btn-primary" id="heroInstallBtn" data-i18n="heroPrimaryCta">Install free for Chrome</a>
+            <a href="#pricing" class="btn-secondary" data-i18n="heroSecondaryCta">Unlock Pro — $12 once</a>
+          </div>
+          <p class="hero-meta" data-i18n="heroMeta">Works on ChatGPT, Claude, and Gemini. Zero accounts. Zero monthly fees.</p>
+        </div>
+
+        <!-- Interactive Live Product Demo -->
+        <div class="demo-frame" aria-label="Interactive ThreadAtlas product preview">
+          <div class="demo-chrome">
+            <div class="demo-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="demo-address">claude.ai/chat/auth-refactor-sprint</div>
+            <div class="demo-badge" data-i18n="demoInteractiveLabel">Live preview</div>
+          </div>
+
+          <div class="demo-split">
+            <!-- Simulated AI Thread -->
+            <div class="demo-chat">
+              <div class="demo-chat-scroll" id="demoChatScroll">
+                <article class="demo-turn" data-demo-turn="1">
+                  <div class="demo-user-msg" data-i18n="demoTurn1Q">Audit our Express JWT middleware for refresh token race conditions.</div>
+                  <div class="demo-ai-msg" data-i18n="demoTurn1A">Found two race windows: concurrent 401 retries trigger parallel rotations, and revoked JTIs lack a short grace cache.</div>
+                </article>
+                <article class="demo-turn" data-demo-turn="2">
+                  <div class="demo-user-msg" data-i18n="demoTurn2Q">Compare rotating opaque sessions in Redis vs short-lived JWTs.</div>
+                  <div class="demo-ai-msg" data-i18n="demoTurn2A">For a 3-service stack, opaque Redis sessions simplify instant logout and remove public-key rotation overhead.</div>
+                </article>
+                <article class="demo-turn is-pinned" data-demo-turn="3">
+                  <div class="demo-user-msg" data-i18n="demoTurn3Q">Write the PostgreSQL migration for refresh_tokens with family_id tracking.</div>
+                  <div class="demo-ai-msg">
+                    <code>CREATE TABLE refresh_tokens (id UUID PRIMARY KEY, family_id UUID NOT NULL, revoked_at TIMESTAMPTZ);</code>
+                  </div>
+                </article>
+                <article class="demo-turn" data-demo-turn="4">
+                  <div class="demo-user-msg" data-i18n="demoTurn4Q">List the 5 regression tests we must run before deploying to production.</div>
+                  <div class="demo-ai-msg" data-i18n="demoTurn4A">1. Replay detection revokes entire token family. 2. Parallel tab refresh coalesces cleanly. 3. Clock skew tolerance check.</div>
+                </article>
+              </div>
+              <div class="demo-composer">
+                <input type="text" id="demoComposerInput" readonly aria-label="Simulated AI chat input" placeholder="Click Insert on a template to preview...">
+              </div>
+            </div>
+
+            <!-- Simulated ThreadAtlas Side Panel -->
+            <aside class="demo-panel">
+              <div class="demo-panel-head">
+                <img src="icon.svg" width="18" height="18" alt="">
+                <strong>ThreadAtlas</strong>
+                <span class="demo-pro-tag">Pro</span>
+              </div>
+              <div class="demo-panel-tabs" role="tablist">
+                <button type="button" class="demo-tab" role="tab" aria-selected="true" data-demo-tab="outline" data-i18n="demoTabOutline">Outline (4)</button>
+                <button type="button" class="demo-tab" role="tab" aria-selected="false" data-demo-tab="prompts" data-i18n="demoTabPrompts">Prompts</button>
+                <button type="button" class="demo-tab" role="tab" aria-selected="false" data-demo-tab="export" data-i18n="demoTabExport">Export</button>
+              </div>
+
+              <div class="demo-panel-body" id="demoTabOutline">
+                <button type="button" class="demo-outline-item" data-jump="1">
+                  <span class="demo-num">#1</span>
+                  <span data-i18n="demoItem1">Audit Express JWT middleware race conditions</span>
+                </button>
+                <button type="button" class="demo-outline-item" data-jump="2">
+                  <span class="demo-num">#2</span>
+                  <span data-i18n="demoItem2">Compare Redis sessions vs short-lived JWTs</span>
+                </button>
+                <button type="button" class="demo-outline-item is-active" data-jump="3">
+                  <span class="demo-num pinned">★ #3</span>
+                  <span data-i18n="demoItem3">PostgreSQL migration for refresh_tokens</span>
+                </button>
+                <button type="button" class="demo-outline-item" data-jump="4">
+                  <span class="demo-num">#4</span>
+                  <span data-i18n="demoItem4">5 production regression tests before deploy</span>
+                </button>
+              </div>
+
+              <div class="demo-panel-body" id="demoTabPrompts" hidden>
+                <div class="demo-prompt-box">
+                  <div class="demo-prompt-head">
+                    <strong data-i18n="demoPromptTitle">Staff Code Review</strong>
+                    <span class="demo-shortcut">/review</span>
+                  </div>
+                  <label class="demo-field">
+                    <span>language</span>
+                    <input type="text" id="demoVarLang" value="TypeScript">
+                  </label>
+                  <label class="demo-field">
+                    <span>focus</span>
+                    <input type="text" id="demoVarFocus" value="race conditions &amp; SQL injection">
+                  </label>
+                  <button type="button" class="demo-insert-btn" id="btnDemoInsert" data-i18n="demoInsertBtn">Insert into chat</button>
+                </div>
+              </div>
+
+              <div class="demo-panel-body" id="demoTabExport" hidden>
+                <pre class="demo-md-preview">---
+title: "Auth Refactor Sprint"
+source: "Claude"
+turns: 4
+tags: [ai-chat, threadatlas]
+---
+## Prompt #3 ★
+Write the PostgreSQL migration...</pre>
+                <p class="demo-export-note" data-i18n="demoExportNote">Exports spotless Markdown, Obsidian YAML, or vector Print-to-PDF locally.</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Structured Editorial Feature Rows -->
+    <section class="features" id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="featuresHeading">Three daily annoyances, fixed in one lightweight side panel</h2>
+          <p data-i18n="featuresSub">Built for people who spend hours every week inside AI chats and want their work organized, searchable, and portable.</p>
+        </div>
+
+        <div class="feature-rows">
+          <article class="feature-row">
+            <div class="feature-label" data-i18n="feat1Label">Live Conversation Map</div>
+            <div class="feature-content">
+              <h3 data-i18n="feat1Title">Jump straight to prompt #14 without losing your place</h3>
+              <p data-i18n="feat1Body">ThreadAtlas indexes every turn as you chat across ChatGPT, Claude, and Gemini. Filter by keyword, star the turning points worth keeping, and glide straight back with a subtle highlight.</p>
+            </div>
+          </article>
+
+          <article class="feature-row">
+            <div class="feature-label" data-i18n="feat2Label">Variable Prompt Vault</div>
+            <div class="feature-content">
+              <h3 data-i18n="feat2Title">Reuse your sharpest prompts with dynamic {{variables}}</h3>
+              <p data-i18n="feat2Body">Stop copy-pasting from scattered Notion pages. Save templates with placeholders like {{audience}} or {{language}}, summon the quick picker with Alt+Shift+P, or right-click any text on the web to save it straight to your vault.</p>
+            </div>
+          </article>
+
+          <article class="feature-row">
+            <div class="feature-label" data-i18n="feat3Label">Clean Export Studio</div>
+            <div class="feature-content">
+              <h3 data-i18n="feat3Title">Export Markdown, Obsidian notes, or print-ready PDFs without UI clutter</h3>
+              <p data-i18n="feat3Body">Preserves fenced code blocks with language tags, headings, nested lists, and tables while stripping Copy/Regenerate buttons. Export the full thread, only pinned stars, or hand-picked turns.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Local-First Privacy Architecture -->
+    <section class="privacy-band" id="privacy">
+      <div class="container privacy-grid">
+        <div>
+          <h2 data-i18n="privacyHeading">Your AI chats are confidential. ThreadAtlas never uploads them.</h2>
+          <p data-i18n="privacyLead">There is no ThreadAtlas cloud database, no analytics tracker, and no login wall. Every outline, bookmark, prompt template, and PDF runs locally inside your browser.</p>
+          <a href="privacy.html" class="text-link" data-i18n="privacyReadLink">Read the plain-English privacy policy</a>
+        </div>
+        <ul class="privacy-facts">
+          <li data-i18n="privacyFact1">Scoped only to ChatGPT, Claude, and Gemini — never asks for access to all websites.</li>
+          <li data-i18n="privacyFact2">Prompt templates and pinned turns stay in your browser's local storage with one-click JSON backup.</li>
+          <li data-i18n="privacyFact3">Only your license key string is sent when activating Pro. Zero conversation text ever leaves your device.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Pricing: Honest Free vs $12 Lifetime Pro -->
+    <section class="pricing" id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="pricingHeading">Simple pricing. No subscription fatigue.</h2>
+          <p data-i18n="pricingSub">You already pay monthly for AI models. Your workspace utility should be a fair one-time purchase.</p>
+        </div>
+
+        <div class="pricing-grid" id="install">
+          <article class="price-col">
+            <h3 data-i18n="freePlanTitle">Free</h3>
+            <div class="price-figure">
+              <span class="amount">$0</span>
+              <span class="term" data-i18n="freePlanTerm">forever</span>
+            </div>
+            <p class="price-desc" data-i18n="freePlanDesc">Everything you need to navigate long chats and copy clean Markdown daily.</p>
+            <ul class="plan-list">
+              <li data-i18n="freeItem1">Live outline &amp; keyword search on ChatGPT, Claude, and Gemini</li>
+              <li data-i18n="freeItem2">Up to 5 saved prompt templates with {{variables}}</li>
+              <li data-i18n="freeItem3">Full conversation Copy &amp; Download Markdown (.md)</li>
+              <li data-i18n="freeItem4">English &amp; Traditional Chinese bilingual UI</li>
+            </ul>
+            <a href="https://chromewebstore.google.com/" class="btn-secondary full" id="btnFreeCws" target="_blank" rel="noopener noreferrer" data-i18n="freePlanCta">Install from Chrome Web Store</a>
+          </article>
+
+          <article class="price-col featured">
+            <div class="price-top-row">
+              <h3 data-i18n="proPlanTitle">Pro Lifetime</h3>
+              <span class="once-pill" data-i18n="onceBadge">Pay once</span>
+            </div>
+            <div class="price-figure">
+              <span class="amount">$12</span>
+              <span class="term" data-i18n="proPlanTerm">one-time license</span>
+            </div>
+            <p class="price-desc" data-i18n="proPlanDesc">Unlock unlimited templates, bookmarks, Obsidian export, and vector PDFs for life.</p>
+            <ul class="plan-list">
+              <li data-i18n="proItem1">Everything in Free, forever</li>
+              <li data-i18n="proItem2">Unlimited prompt templates + JSON backup &amp; restore</li>
+              <li data-i18n="proItem3">Pin key turns across long threads &amp; filter by stars</li>
+              <li data-i18n="proItem4">Print-ready styled PDF export with clean code blocks &amp; TOC</li>
+              <li data-i18n="proItem5">Obsidian YAML frontmatter &amp; selective turn export</li>
+            </ul>
+            <a href="https://buy.polar.sh/polar_cl_eU89ZPZpX2rqQWhz56wLyn6rZcdKELh4DY8B92o5XjV" class="btn-primary full" id="btnBuyPro" target="_blank" rel="noopener noreferrer" data-i18n="proPlanCta">Buy Pro lifetime — $12</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+      <div class="container faq-wrap">
+        <h2 data-i18n="faqHeading">Common questions</h2>
+
+        <details open>
+          <summary data-i18n="faq1Q">Does ThreadAtlas read or send my AI conversations to any server?</summary>
+          <p data-i18n="faq1A">No. Everything runs strictly inside your Chrome browser. ThreadAtlas has no backend server and never collects or transmits your chats, prompts, or browsing history.</p>
+        </details>
+
+        <details>
+          <summary data-i18n="faq2Q">Which AI platforms are supported right now?</summary>
+          <p data-i18n="faq2A">ChatGPT (chatgpt.com / chat.openai.com), Claude (claude.ai), and Google Gemini (gemini.google.com). All future platform selector updates are included free.</p>
+        </details>
+
+        <details>
+          <summary data-i18n="faq3Q">How does the Pro license key work after purchase?</summary>
+          <p data-i18n="faq3A">Immediately after checkout, you receive a license key by email. Open ThreadAtlas in Chrome, click Upgrade, paste your key, and all Pro features unlock permanently.</p>
+        </details>
+
+        <details>
+          <summary data-i18n="faq4Q">Can I use my Pro license on both my work laptop and home desktop?</summary>
+          <p data-i18n="faq4A">Yes. Your single lifetime license covers all Chrome profiles you personally use.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 ThreadAtlas</span>
+      <div class="footer-links">
+        <a href="privacy.html" data-i18n="footerPrivacy">Privacy Policy</a>
+        <a href="mailto:bwu22139@gmail.com" data-i18n="footerContact">Contact Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
